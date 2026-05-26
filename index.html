@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER SNAKE - 赛博贪吃蛇</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="cyber-container">
+        <div class="stars"></div>
+        <div class="stars2"></div>
+        <div class="stars3"></div>
+        
+        <div class="glitch-effect"></div>
+        
+        <header class="game-header">
+            <h1 class="game-title">
+                <span class="title-cyber">CYBER</span>
+                <span class="title-snake">SNAKE</span>
+            </h1>
+            <div class="title-sub">赛博贪吃蛇</div>
+            <div class="sound-btn" id="soundBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="left-panel">
+                <div class="robot-avatar">
+                    <div class="robot-glow"></div>
+                    <div class="robot-body">
+                        <div class="robot-head">
+                            <div class="robot-ear left"></div>
+                            <div class="robot-ear right"></div>
+                            <div class="robot-visor">
+                                <div class="visor-glow"></div>
+                            </div>
+                            <div class="robot-face">
+                                <div class="robot-eye left"></div>
+                                <div class="robot-eye right"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-panel">
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-info">
+                            <div class="stat-label">得分</div>
+                            <div class="stat-value" id="score">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-info">
+                            <div class="stat-label">最高分</div>
+                            <div class="stat-value" id="highScore">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📏</div>
+                        <div class="stat-info">
+                            <div class="stat-label">长度</div>
+                            <div class="stat-value" id="length">3</div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="game-area">
+                <div class="game-frame">
+                    <div class="frame-corner top-left"></div>
+                    <div class="frame-corner top-right"></div>
+                    <div class="frame-corner bottom-left"></div>
+                    <div class="frame-corner bottom-right"></div>
+                    <div class="frame-line top"></div>
+                    <div class="frame-line bottom"></div>
+                    <div class="frame-line left"></div>
+                    <div class="frame-line right"></div>
+                    <div class="grid-overlay"></div>
+                    <canvas id="gameCanvas"></canvas>
+                </div>
+            </main>
+
+            <aside class="right-panel">
+                <div class="controls-card">
+                    <div class="controls-title">操作指引</div>
+                    <div class="key-grid">
+                        <div class="key-row">
+                            <div class="key-btn" data-key="w">
+                                <span class="key-char">W</span>
+                            </div>
+                        </div>
+                        <div class="key-row">
+                            <div class="key-btn" data-key="a">
+                                <span class="key-char">A</span>
+                            </div>
+                            <div class="key-btn" data-key="s">
+                                <span class="key-char">S</span>
+                            </div>
+                            <div class="key-btn" data-key="d">
+                                <span class="key-char">D</span>
+                            </div>
+                        </div>
+                        <div class="key-row arrow-row">
+                            <div class="key-btn arrow" data-key="up">
+                                <span class="key-char">↑</span>
+                            </div>
+                        </div>
+                        <div class="key-row arrow-row">
+                            <div class="key-btn arrow" data-key="left">
+                                <span class="key-char">←</span>
+                            </div>
+                            <div class="key-btn arrow" data-key="down">
+                                <span class="key-char">↓</span>
+                            </div>
+                            <div class="key-btn arrow" data-key="right">
+                                <span class="key-char">→</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <div class="control-buttons">
+            <button id="startBtn" class="cyber-btn primary">
+                <span class="btn-icon">▶</span>
+                <span class="btn-text">开始游戏</span>
+            </button>
+            <button id="pauseBtn" class="cyber-btn secondary">
+                <span class="btn-icon">⏸</span>
+                <span class="btn-text">暂停</span>
+            </button>
+            <button id="restartBtn" class="cyber-btn danger">
+                <span class="btn-icon">🔄</span>
+                <span class="btn-text">重新开始</span>
+            </button>
+        </div>
+
+        <div id="gameOverModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-glow"></div>
+                <div class="modal-body">
+                    <h2 class="modal-title">游戏结束</h2>
+                    <div class="final-score">
+                        <span class="score-label">最终得分</span>
+                        <span class="score-number" id="finalScore">0</span>
+                    </div>
+                    <button id="modalRestartBtn" class="cyber-btn primary large">
+                        <span class="btn-icon">🔄</span>
+                        <span class="btn-text">再来一局</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
